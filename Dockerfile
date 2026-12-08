@@ -18,7 +18,8 @@ RUN set -eu; \
       fi; \
       mv "/var/www/html/$dir" "/opt/civicrm-volume-seed/$dir"; \
       ln -s "/data/$dir" "/var/www/html/$dir"; \
-    done
+    done; \
+    chown -h www-data:www-data /var/www/html/ext
 COPY --chmod=0755 railway-entrypoint.sh /usr/local/bin/railway-entrypoint
 ENTRYPOINT ["/usr/local/bin/railway-entrypoint"]
 CMD ["apache2-foreground"]
