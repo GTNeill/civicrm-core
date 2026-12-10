@@ -49,6 +49,11 @@ if [ "${1:-}" = apache2-foreground ]; then
     exit 1
   fi
   echo '[civicrm-railway] Runtime Apache config OK: prefork only.' >&2
+
+  if [ "${CIVICRM_CRON_ENABLED:-1}" = 1 ]; then
+    runuser -u www-data -- /usr/local/bin/supercronic -split-logs /etc/civicrm.crontab &
+    echo '[civicrm-railway] Started CiviCRM cron (every 5 minutes).'
+  fi
 fi
 
 exec civicrm-docker-entrypoint "$@"

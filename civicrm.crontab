@@ -1,0 +1,2 @@
+# Run jobs that are enabled and due in CiviCRM. The volume lock prevents overlap.
+*/5 * * * * test ! -r /data/private/civicrm.settings.php || /usr/bin/flock -n -E 0 /data/private/.civicrm-cron.lock /usr/local/bin/php /usr/local/bin/cv cron --cwd=/var/www/html --no-interaction
