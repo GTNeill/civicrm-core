@@ -1,4 +1,4 @@
-FROM civicrm/civicrm:6@sha256:7d6d5c96eaaee87204f21abf6bf93f9cc294243047cd562adee918b32c0656ca
+FROM civicrm/civicrm:6.21.2-php8.5@sha256:80d4c9cbddd1285cdf557fa0a4b8bc4b2c0be66d9ab4a68143a401ac2249bc97
 
 # Supercronic preserves Railway's environment and logs runs to the container.
 RUN set -eu; \
